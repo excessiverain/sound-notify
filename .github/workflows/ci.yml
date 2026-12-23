@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: ${{ matrix.os }} / node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: ['20', '22']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      # 两半都是纯 JS、零依赖：宿主半只 import node 内建模块，
+      # 浏览器半是手写产物（无需打包），所以这里连 install 都不需要。
+
+      - name: 语法检查
+        run: |
+          node --check index.mjs
+          node --check .dsh-plugin/client.js
+
+      - name: 宿主半单元测试
+        run: node tests/config.test.mjs
+
+      # 用假浏览器 + 假 React + 假 ctx 把浏览器半真跑一遍（注册契约、渲染、写入路径）。
+      - name: 浏览器半干跑
+        run: node scripts/clientcheck.mjs

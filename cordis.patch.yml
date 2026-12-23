@@ -1,0 +1,25 @@
+# sound-notify bundle patch：把宿主侧提示音插件挂进组合。
+#
+# 全部配置都有默认值，默认即「该响的都响」：
+#   mainTurnEnd      主会话每轮**成功**结束（默认音 notify.wav）
+#   subagentTurnEnd  子代理 / 其它会话收工（默认音 ding.wav，轻一些）
+#   turnFailure      一轮**失败**：error / blocked / max-tokens（默认音 Windows Critical Stop.wav）
+#   approval         有工具操作被提交给答案链、等你批准（默认音 Windows Balloon.wav）
+#   question         有 ask_user_question / exit_plan_mode 在等你出手（同 approval 音）
+#
+# ⚠ 想调配置或开诊断日志，请写在自己的用户 patch 层（$DSH_HOME/profiles/<name>/cordis.patch.yml），
+#   不要改本文件——它是插件的一部分，升级会覆盖：
+#
+#   - id: sound-notify
+#     config:
+#       enabled: false                      # 整个功能静音
+#       volume: 80                           # 提示音音量 0–100（默认 100；不改系统音量）
+#       dynamicVolume: true                  # 动态音量：测背景峰值并自动提高提示音（默认 true；不改系统音量）
+#       subagentTurnEnd: { enabled: false }  # 只留主会话响
+#       debug: true                          # 诊断日志：每次事件/发声/子进程退出码
+#       debugVerbose: true                   # 连每个事件类型都记
+#       logFile: '/tmp/sound-notify.log'     # 默认 os.tmpdir()/sound-notify.log
+#
+- insert:
+    - id: sound-notify
+      name: sound-notify

@@ -1,0 +1,19 @@
+# 依赖与产物（本插件零运行时依赖，这几条是兜底）
+node_modules/
+
+# 诊断日志（插件默认写 os.tmpdir()，这里再兜一层）
+*.log
+
+# 编辑器 / 系统噪音
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 本地部署备忘里可能出现的备份
+*.bak
+*.bak-*
+
+# 只属于开发机的部署备忘（保留在本地，不发布到公开仓库）
+docs/DEPLOY-local.md

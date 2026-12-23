@@ -1,0 +1,74 @@
+{
+  "name": "sound-notify",
+  "version": "0.10.0",
+  "private": true,
+  "type": "module",
+  "description": "DeepSeek Harness (dsh) 工作完成提示音：回合结束（成功/失败分档音色）、子代理收工、等待审批或回答时响系统提示音；Windows 与 WSL 双平台，支持音量调节、动态音量（按背景声峰值与 RMS 自动增强）、分项试听与浏览器界面快捷控制",
+  "author": "excessiverain",
+  "homepage": "https://github.com/excessiverain/sound-notify#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/excessiverain/sound-notify.git"
+  },
+  "bugs": {
+    "url": "https://github.com/excessiverain/sound-notify/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "cordis-plugin",
+    "notification",
+    "sound",
+    "audio-alerts",
+    "volume-control",
+    "dynamic-volume",
+    "sound-test",
+    "completion-notification",
+    "windows",
+    "wsl",
+    "zero-dependency",
+    "no-build",
+    "ai-generated"
+  ],
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./.dsh-plugin/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "test": "node tests/config.test.mjs",
+    "clientcheck": "node scripts/clientcheck.mjs",
+    "selfcheck": "node scripts/selfcheck.mjs",
+    "volumecheck": "node scripts/volumecheck.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "install-wsl": "bash scripts/install-wsl.sh",
+    "check": "node --check index.mjs && node --check .dsh-plugin/client.js && node tests/config.test.mjs && node scripts/clientcheck.mjs"
+  },
+  "files": [
+    "index.mjs",
+    ".dsh-plugin/",
+    "cordis.patch.yml",
+    "scripts/",
+    "tests/",
+    "docs/",
+    "README.md",
+    "AI-GENERATED.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
