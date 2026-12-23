@@ -111,6 +111,7 @@ check('apply 是函数', typeof mod.apply === 'function')
 // 顶层 require('react') 抛错 → 条目 "did not activate" → 0.2.x 判定 web 启动失败 → **整页 brick**。
 const bundleSource = readFileSync(join(import.meta.dirname, '..', '.dsh-plugin', 'client.js'), 'utf8')
 const codeOnly = bundleSource
+  .replace(/\r\n?/g, '\n')
   .replace(/\/\*[\s\S]*?\*\//g, '')
   .split('\n').map((line) => line.replace(/\/\/.*$/, '')).join('\n')
 const applyAt = codeOnly.indexOf('function apply')
